@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fritz Apartments
 
-## Getting Started
+Szállásfoglaló oldal a hermagori „Haus Bergblick” apartmanházhoz. A 2023-as
+PHP + MySQL technikumi záródolgozatom modern újraírása.
 
-First, run the development server:
+## Funkciók
+
+- Apartmanok listája árakkal, férőhellyel és átlagos értékeléssel
+- Regisztráció és bejelentkezés (bcrypt jelszó-hash, adatbázisban tárolt munkamenet, httpOnly cookie)
+- Foglalás élő árkalkulációval és foglalt időszakokkal
+  - ütközésvizsgálat tranzakcióban, az apartman sorának zárolásával (két párhuzamos kérés sem foglalhatja le ugyanazt az időpontot)
+  - férőhely, múltbeli dátum és maximális hossz ellenőrzése a szerveren
+- Saját foglalások listája, lemondás az érkezés előtti napig
+- Értékelés csak lezárult tartózkodás után, foglalásonként egyszer
+
+## Technológia
+
+| Terület       | Eszköz                                                       |
+| ------------- | ------------------------------------------------------------ |
+| Keretrendszer | Next.js 16 (App Router, Server Actions, Cache Components)    |
+| Nyelv         | TypeScript                                                   |
+| Adatbázis     | PostgreSQL 17 + Drizzle ORM, migrációkkal                    |
+| Validáció     | Zod (ugyanaz a séma a szerveren)                             |
+| Stílus        | Tailwind CSS 4                                               |
+| Tesztek       | Vitest (foglalási szabályok)                                 |
+
+## Indítás helyben
+
+Kell hozzá: Node.js 20+, Docker Desktop.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
+docker compose up -d          # PostgreSQL a 5433-as porton
+npm run db:setup              # migrációk + demo adatok
+npm run dev                   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Demo fiókok (a jelszó a `.env` fájlban, `SEED_DEMO_PASSWORD`):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `tesztelek@teszt.hu`, `probamisi@teszt.hu` (vendég)
+- `admin@fritz.test` (admin; az admin felület még nincs kész)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+A `npm run db:seed` bármikor visszaállítja az adatbázist a kiinduló állapotra.
 
-## Learn More
+## Parancsok
 
-To learn more about Next.js, take a look at the following resources:
+| Parancs               | Mit csinál                                   |
+| --------------------- | -------------------------------------------- |
+| `npm run dev`         | fejlesztői szerver                           |
+| `npm run build`       | éles build                                   |
+| `npm test`            | unit tesztek                                 |
+| `npm run typecheck`   | TypeScript ellenőrzés                        |
+| `npm run db:generate` | új migráció a séma változásai alapján        |
+| `npm run db:migrate`  | migrációk futtatása                          |
+| `npm run db:studio`   | Drizzle Studio (adatbázis böngésző)          |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Mi változott a PHP-s verzióhoz képest
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Régi                                              | Új                                                     |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| SQL lekérdezések string-összefűzéssel (SQL injection) | paraméterezett lekérdezések Drizzle-lel            |
+| jelszavak sima szövegként                         | bcrypt hash                                            |
+| kimenet escape-elés nélkül (XSS)                  | React automatikus escape-elés                          |
+| csak az érkezés napját vizsgálta ütközésre        | teljes intervallum-átfedés, tranzakcióban             |
+| minden mező `varchar`, dátum unix timestampként   | típusos oszlopok, `date`, idegen kulcsok, CHECK-ek     |
+| MyISAM                                            | PostgreSQL tranzakciókkal                              |
 
-## Deploy on Vercel
+## Projekt felépítése
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/                 oldalak és szerver-műveletek (actions/)
+  components/          közös UI elemek
+  db/                  Drizzle séma és kapcsolat
+  lib/                 auth, adatlekérések, dátumok, foglalási szabályok
+drizzle/               SQL migrációk
+scripts/               migrate és seed
+```
