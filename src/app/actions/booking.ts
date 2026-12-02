@@ -54,6 +54,9 @@ export async function createBooking(
         .where(eq(apartments.id, req.apartmentId))
         .for("update");
       if (!apartment) throw new BookingError("Nincs ilyen apartman.");
+      if (!apartment.isActive) {
+        throw new BookingError("Ez az apartman jelenleg nem foglalható.");
+      }
 
       const check = checkBookingRequest(req, apartment, today);
       if (!check.ok) throw new BookingError(check.message, check.field);

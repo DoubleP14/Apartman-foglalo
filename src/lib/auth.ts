@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { and, eq, gt, sql } from "drizzle-orm";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { toIsoDate } from "./dates";
 import { cache } from "react";
@@ -61,6 +61,10 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const token = (await cookies()).get(COOKIE_NAME)?.value;
   if (!token) return null;
 
+  // Az adatbázis-kapcsolat felépítése véletlenszámot használ, ez nem futhat
+  // előrenderelés közben.
+  await connection();
+
   const [row] = await db
     .select({
       id: schema.users.id,
@@ -85,6 +89,13 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 export async function requireUser(next = "/"): Promise<CurrentUser> {
   const user = await getCurrentUser();
   if (!user) redirect(`/bejelentkezes?next=${encodeURIComponent(next)}`);
+  return user;
+}
+
+/** Admin oldalakhoz és műveletekhez: vendégnek úgy tesz, mintha nem létezne. */
+export async function requireAdmin(): Promise<CurrentUser> {
+  const user = await requireUser("/admin");
+  if (user.role !== "admin") notFound();
   return user;
 }
 

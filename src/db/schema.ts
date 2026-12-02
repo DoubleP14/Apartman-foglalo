@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  boolean,
   check,
   date,
   index,
@@ -59,6 +60,9 @@ export const apartments = pgTable("apartments", {
   maxAdults: integer("max_adults").notNull(),
   maxChildren: integer("max_children").notNull(),
   description: text("description").notNull(),
+  // Az inaktív apartman nem látszik a listában és nem foglalható, de a régi
+  // foglalások és értékelések megmaradnak hozzá.
+  isActive: boolean("is_active").notNull().default(true),
 });
 
 export const bookings = pgTable(

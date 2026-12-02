@@ -3,11 +3,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { cancelBooking } from "@/app/actions/booking";
+import { CancelButton } from "@/components/cancel-button";
 import { getToday, requireUser } from "@/lib/auth";
 import { getUserBookings } from "@/lib/data";
 import { formatRange, nightsBetween } from "@/lib/dates";
 import { formatPrice, guestsLabel } from "@/lib/format";
-import { CancelButton } from "./cancel-button";
 
 export const metadata: Metadata = { title: "Foglalásaim" };
 
@@ -127,7 +128,7 @@ function BookingGroup({
               </div>
               <div className="flex flex-row items-center justify-between gap-3 sm:flex-col sm:items-end">
                 <p className="text-lg font-bold">{formatPrice(b.totalPrice)}</p>
-                {canCancel && <CancelButton bookingId={b.id} />}
+                {canCancel && <CancelButton action={cancelBooking.bind(null, b.id)} />}
                 {canReview && (
                   <Link
                     href={`/apartmanok/${b.apartmentId}#ertekelesek`}

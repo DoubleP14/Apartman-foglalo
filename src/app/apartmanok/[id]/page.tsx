@@ -15,6 +15,7 @@ import {
 } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
 import { formatPrice } from "@/lib/format";
+import { parseId } from "@/lib/validation";
 import { BookingForm } from "./booking-form";
 import { ReviewForm } from "./review-form";
 
@@ -25,8 +26,8 @@ export async function generateStaticParams() {
 
 async function loadApartment(params: Promise<{ id: string }>) {
   const { id } = await params;
-  const numericId = Number(id);
-  if (!Number.isInteger(numericId) || numericId <= 0) notFound();
+  const numericId = parseId(id);
+  if (numericId === null) notFound();
   const row = await getApartment(numericId);
   if (!row) notFound();
   return row;
@@ -107,6 +108,7 @@ export default async function ApartmentPage({
               </span>{" "}
               <span className="text-stone">/ éjszaka</span>
             </p>
+            {a.isActive ? (
             <Suspense
               fallback={<div className="mt-5 h-80 animate-pulse rounded-md bg-snow" />}
             >
@@ -119,6 +121,11 @@ export default async function ApartmentPage({
                 }}
               />
             </Suspense>
+            ) : (
+              <p className="mt-4 text-stone">
+                Ez az apartman jelenleg nem foglalható.
+              </p>
+            )}
           </div>
         </aside>
       </div>

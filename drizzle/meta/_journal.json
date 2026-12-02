@@ -8,6 +8,13 @@
       "when": 1795882515941,
       "tag": "0000_fat_mikhail_rasputin",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796214553792,
+      "tag": "0001_apartment_is_active",
+      "breakpoints": true
     }
   ]
 }

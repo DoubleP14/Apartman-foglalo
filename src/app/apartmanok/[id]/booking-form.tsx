@@ -189,6 +189,9 @@ function GuestSelect({
         {label}
       </label>
       <select
+        // A React beküldés után az induló értékre állítja vissza a selectet; a
+        // key miatt újra létrejön a beküldött értékkel, így nem vész el.
+        key={safeDefault}
         id={name}
         name={name}
         defaultValue={String(safeDefault)}

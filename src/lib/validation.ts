@@ -63,6 +63,45 @@ export const reviewSchema = z.object({
   body: trimmed(2000).min(10, "Írj legalább pár mondatot."),
 });
 
+/** URL-ből jövő azonosító; a Postgres integer tartományán kívül null. */
+export function parseId(value: string): number | null {
+  const id = Number(value);
+  return Number.isInteger(id) && id > 0 && id <= 2_147_483_647 ? id : null;
+}
+
+/** Választható képek; a fájlok a public/kepek mappában vannak. */
+export const APARTMENT_IMAGES = [
+  "/kepek/szoba1.jpg",
+  "/kepek/szoba2.jpg",
+  "/kepek/szoba3.jpg",
+] as const;
+
+const wholeNumber = (min: number, max: number) => {
+  const message = `Adj meg egy egész számot ${min} és ${max} között.`;
+  return z
+    .string({ error: message })
+    .trim()
+    .regex(/^\d+$/, message)
+    .transform(Number)
+    .refine((n) => n >= min && n <= max, message);
+};
+
+export const apartmentSchema = z.object({
+  name: trimmed(100).min(2, "Add meg az apartman nevét."),
+  image: z.enum(APARTMENT_IMAGES, { error: "Válassz képet." }),
+  sizeM2: wholeNumber(5, 1000),
+  pricePerNight: wholeNumber(1, 10_000_000),
+  rooms: wholeNumber(1, 20),
+  beds: wholeNumber(1, 50),
+  maxAdults: wholeNumber(1, 20),
+  maxChildren: wholeNumber(0, 20),
+  description: trimmed(2000).min(10, "Írj legalább egy rövid leírást."),
+  isActive: z
+    .literal("on")
+    .optional()
+    .transform((v) => v === "on"),
+});
+
 /** A form state, amit a szerver-műveletek visszaadnak a kliensnek. */
 export type FormState = {
   ok?: boolean;

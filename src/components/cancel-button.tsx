@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { cancelBooking } from "@/app/actions/booking";
 
-export function CancelButton({ bookingId }: { bookingId: number }) {
+export function CancelButton({ action }: { action: () => Promise<void> }) {
   const [confirming, setConfirming] = useState(false);
   const [pending, startTransition] = useTransition();
 
@@ -25,7 +24,7 @@ export function CancelButton({ bookingId }: { bookingId: number }) {
         type="button"
         className="btn bg-danger hover:bg-danger/90"
         disabled={pending}
-        onClick={() => startTransition(() => cancelBooking(bookingId))}
+        onClick={() => startTransition(action)}
       >
         {pending ? "Lemondás…" : "Biztosan lemondom"}
       </button>

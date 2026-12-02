@@ -23,6 +23,7 @@ export async function getApartments() {
     .select({ apartment: apartments, ...ratingColumns })
     .from(apartments)
     .leftJoin(reviews, eq(reviews.apartmentId, apartments.id))
+    .where(eq(apartments.isActive, true))
     .groupBy(apartments.id)
     .orderBy(asc(apartments.id));
 }

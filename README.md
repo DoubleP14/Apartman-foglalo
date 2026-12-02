@@ -12,6 +12,7 @@ PHP + MySQL technikumi záródolgozatom modern újraírása.
   - férőhely, múltbeli dátum és maximális hossz ellenőrzése a szerveren
 - Saját foglalások listája, lemondás az érkezés előtti napig
 - Értékelés csak lezárult tartózkodás után, foglalásonként egyszer
+- Admin felület (`/admin`): foglalások szűrése és lemondása a vendég elérhetőségével, apartmanok létrehozása, szerkesztése és elrejtése
 
 ## Technológia
 
@@ -39,7 +40,7 @@ npm run dev                   # http://localhost:3000
 Demo fiókok (a jelszó a `.env` fájlban, `SEED_DEMO_PASSWORD`):
 
 - `tesztelek@teszt.hu`, `probamisi@teszt.hu` (vendég)
-- `admin@fritz.test` (admin; az admin felület még nincs kész)
+- `admin@fritz.test` (admin)
 
 A `npm run db:seed` bármikor visszaállítja az adatbázist a kiinduló állapotra.
 

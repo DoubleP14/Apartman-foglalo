@@ -43,6 +43,8 @@ export function ReviewForm({ bookings }: Props) {
             Melyik tartózkodásod értékeled?
           </label>
           <select
+            // Lásd booking-form.tsx: hiba után is maradjon a választott érték.
+            key={state.values?.bookingId}
             id="bookingId"
             name="bookingId"
             className="field-input"
@@ -59,14 +61,14 @@ export function ReviewForm({ bookings }: Props) {
 
       <fieldset>
         <legend className="field-label">Értékelés</legend>
-        <div className="flex items-center gap-1">
+        <div key={state.values?.rating} className="flex items-center gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
             <label key={n} className="cursor-pointer p-0.5 text-larch">
               <input
                 type="radio"
                 name="rating"
                 value={n}
-                checked={rating === n}
+                defaultChecked={rating === n}
                 onChange={() => setRating(n)}
                 className="peer sr-only"
               />

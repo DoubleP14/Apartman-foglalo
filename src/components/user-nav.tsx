@@ -20,6 +20,11 @@ export async function UserNav() {
 
   return (
     <div className="flex items-center gap-4">
+      {user.role === "admin" && (
+        <Link href="/admin" className="font-semibold text-fir">
+          Admin
+        </Link>
+      )}
       <Link href="/foglalasaim" className="font-semibold text-fir">
         Foglalásaim
       </Link>
