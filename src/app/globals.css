@@ -5,6 +5,7 @@
  *  snow   – hideg, enyhén zöldes fehér háttér
  *  fir    – sötét fenyőzöld, fő szín (gombok, linkek)
  *  larch  – őszi vörösfenyő-arany, csak csillagokra és fókuszra
+ *  wood   – az eredeti oldal barnája, az árakhoz
  *  ink    – szövegszín
  *  stone  – másodlagos szöveg
  *  line   – vonalak, keretek
@@ -16,6 +17,7 @@
   --color-fir-dark: #163529;
   --color-fir-soft: #e3ece8;
   --color-larch: #b8862b;
+  --color-wood: #724a00;
   --color-ink: #1a2421;
   --color-stone: #5f6b67;
   --color-line: #d6dfdb;

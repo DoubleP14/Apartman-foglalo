@@ -92,7 +92,9 @@ export default async function ApartmentPage({
           </dl>
 
           <section id="ertekelesek" className="mt-14 scroll-mt-24">
-            <h2 className="text-3xl font-bold text-fir">Vendégek értékelései</h2>
+            <h2 className="text-3xl font-bold text-fir">
+              Vendégek értékelései
+            </h2>
             <Suspense fallback={null}>
               <ReviewPanel apartmentId={a.id} />
             </Suspense>
@@ -103,24 +105,26 @@ export default async function ApartmentPage({
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-lg border border-line bg-paper p-5 sm:p-6">
             <p>
-              <span className="font-serif text-3xl font-bold text-fir">
+              <span className="font-serif text-3xl font-bold text-wood">
                 {formatPrice(a.pricePerNight)}
               </span>{" "}
               <span className="text-stone">/ éjszaka</span>
             </p>
             {a.isActive ? (
-            <Suspense
-              fallback={<div className="mt-5 h-80 animate-pulse rounded-md bg-snow" />}
-            >
-              <BookingPanel
-                apartment={{
-                  id: a.id,
-                  pricePerNight: a.pricePerNight,
-                  maxAdults: a.maxAdults,
-                  maxChildren: a.maxChildren,
-                }}
-              />
-            </Suspense>
+              <Suspense
+                fallback={
+                  <div className="mt-5 h-80 animate-pulse rounded-md bg-snow" />
+                }
+              >
+                <BookingPanel
+                  apartment={{
+                    id: a.id,
+                    pricePerNight: a.pricePerNight,
+                    maxAdults: a.maxAdults,
+                    maxChildren: a.maxChildren,
+                  }}
+                />
+              </Suspense>
             ) : (
               <p className="mt-4 text-stone">
                 Ez az apartman jelenleg nem foglalható.
@@ -214,8 +218,8 @@ async function ReviewList({ apartmentId }: { apartmentId: number }) {
   if (reviews.length === 0) {
     return (
       <p className="mt-4 text-stone">
-        Ezt az apartmant még senki nem értékelte. Értékelni a tartózkodás
-        után lehet.
+        Ezt az apartmant még senki nem értékelte. Értékelni a tartózkodás után
+        lehet.
       </p>
     );
   }
