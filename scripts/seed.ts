@@ -12,7 +12,7 @@ async function main() {
   const password = process.env.SEED_DEMO_PASSWORD;
   if (!password) {
     throw new Error(
-      "Hiányzik a SEED_DEMO_PASSWORD. Másold le a .env.example fájlt .env néven.",
+      "Hiányzik a SEED_DEMO_PASSWORD. Másold le a .env.example fájlt .env néven, és adj meg benne egy saját jelszót.",
     );
   }
 

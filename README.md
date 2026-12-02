@@ -32,12 +32,13 @@ Kell hozzá: Node.js 20+, Docker Desktop.
 ```bash
 npm install
 cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
+                              # majd írj be egy saját SEED_DEMO_PASSWORD értéket
 docker compose up -d          # PostgreSQL a 5433-as porton
 npm run db:setup              # migrációk + demo adatok
 npm run dev                   # http://localhost:3000
 ```
 
-Demo fiókok (a jelszó a `.env` fájlban, `SEED_DEMO_PASSWORD`):
+Demo fiókok (a jelszó az, amit a `.env` fájlban `SEED_DEMO_PASSWORD` néven megadtál):
 
 - `tesztelek@teszt.hu`, `probamisi@teszt.hu` (vendég)
 - `admin@fritz.test` (admin)
