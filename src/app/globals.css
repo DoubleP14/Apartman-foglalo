@@ -8,7 +8,8 @@
  *  wood   – az eredeti oldal barnája, az árakhoz
  *  ink    – szövegszín
  *  stone  – másodlagos szöveg
- *  line   – vonalak, keretek
+ *  line   – elválasztó vonalak, kártyák kerete
+ *  edge   – űrlapmezők kerete (legalább 3:1 kontraszt)
  */
 @theme {
   --color-snow: #f5f8f7;
@@ -21,6 +22,7 @@
   --color-ink: #1a2421;
   --color-stone: #5f6b67;
   --color-line: #d6dfdb;
+  --color-edge: #7d8a85;
   --color-danger: #a3342b;
   --color-danger-soft: #f8e7e5;
 
@@ -38,6 +40,8 @@ body {
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.55;
+  /* Az Alegreya alapból régies számjegyeket ad, azok nullája „o”-nak látszik. */
+  font-variant-numeric: lining-nums;
 }
 
 h1,
@@ -61,6 +65,10 @@ p {
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-md bg-fir px-5 py-2.5 font-semibold text-white transition-colors hover:bg-fir-dark disabled:cursor-not-allowed disabled:opacity-60;
   }
+  /* Sötét fotóra: a zöld gomb ott beleolvadna a háttérbe. */
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-paper px-5 py-2.5 font-semibold text-fir-dark transition-colors hover:bg-fir-soft;
+  }
   .btn-quiet {
     @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-paper px-4 py-2 font-semibold text-fir transition-colors hover:border-fir;
   }
@@ -68,7 +76,7 @@ p {
     @apply mb-1 block font-semibold;
   }
   .field-input {
-    @apply w-full rounded-md border border-line bg-paper px-3 py-2 text-ink placeholder:text-stone/70 focus:border-fir aria-invalid:border-danger;
+    @apply w-full rounded-md border border-edge bg-paper px-3 py-2 text-ink placeholder:text-stone/70 focus:border-fir aria-invalid:border-danger;
   }
   .field-error {
     @apply mt-1 text-sm text-danger;

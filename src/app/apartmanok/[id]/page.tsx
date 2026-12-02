@@ -13,8 +13,8 @@ import {
   getBookedRanges,
   getReviewableBookings,
 } from "@/lib/data";
-import { formatDate } from "@/lib/dates";
-import { formatPrice } from "@/lib/format";
+import { formatRange } from "@/lib/dates";
+import { capacityLabel, formatPrice } from "@/lib/format";
 import { parseId } from "@/lib/validation";
 import { BookingForm } from "./booking-form";
 import { ReviewForm } from "./review-form";
@@ -74,15 +74,12 @@ export default async function ApartmentPage({
 
           <p className="mt-6 max-w-prose text-lg">{a.description}</p>
 
-          <dl className="mt-6 grid max-w-lg grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-10">
             {[
               ["Alapterület", `${a.sizeM2} m²`],
               ["Szobák", a.rooms],
               ["Ágyak", a.beds],
-              [
-                "Férőhely",
-                `${a.maxAdults}${a.maxChildren ? ` + ${a.maxChildren}` : ""} fő`,
-              ],
+              ["Férőhely", capacityLabel(a.maxAdults, a.maxChildren)],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="text-stone">{label}</dt>
@@ -100,9 +97,25 @@ export default async function ApartmentPage({
             </Suspense>
             <ReviewList apartmentId={a.id} />
           </section>
+
+          {/* Mobilon alul marad, amíg a vendég el nem ér a foglalási űrlapig:
+              a sticky elem nem hagyja el a saját oszlopát. */}
+          {a.isActive && (
+            <div className="sticky bottom-0 z-20 -mx-4 mt-10 flex items-center justify-between gap-3 border-t border-line bg-paper px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:hidden">
+              <p className="leading-tight">
+                <span className="block font-serif text-xl font-bold whitespace-nowrap text-wood">
+                  {formatPrice(a.pricePerNight)}
+                </span>
+                <span className="text-stone">/ éjszaka</span>
+              </p>
+              <a href="#foglalas" className="btn">
+                Időpont választása
+              </a>
+            </div>
+          )}
         </div>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside id="foglalas" className="scroll-mt-20 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-lg border border-line bg-paper p-5 sm:p-6">
             <p>
               <span className="font-serif text-3xl font-bold text-wood">
@@ -192,7 +205,7 @@ function BookedList({
         <ul className="mt-1 space-y-0.5 text-stone">
           {booked.map((b) => (
             <li key={b.checkIn}>
-              {formatDate(b.checkIn)} – {formatDate(b.checkOut)}
+              {formatRange(b.checkIn, b.checkOut)}
             </li>
           ))}
         </ul>

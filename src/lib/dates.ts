@@ -58,6 +58,21 @@ export function formatDate(isoDate: string): string {
   return huDate.format(new Date(`${isoDate}T00:00:00Z`));
 }
 
+const huMonthDay = new Intl.DateTimeFormat("hu-HU", {
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+/** Az ismétlődő évet és hónapot csak egyszer írja ki. */
 export function formatRange(checkIn: string, checkOut: string): string {
+  if (checkIn.slice(0, 7) === checkOut.slice(0, 7)) {
+    const start = formatDate(checkIn).replace(/\.$/, "");
+    return `${start}–${Number(checkOut.slice(8))}.`;
+  }
+  if (checkIn.slice(0, 4) === checkOut.slice(0, 4)) {
+    const end = huMonthDay.format(new Date(`${checkOut}T00:00:00Z`));
+    return `${formatDate(checkIn)} – ${end}`;
+  }
   return `${formatDate(checkIn)} – ${formatDate(checkOut)}`;
 }

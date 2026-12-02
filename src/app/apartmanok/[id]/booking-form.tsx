@@ -138,10 +138,16 @@ export function BookingForm({ apartment, today, booked }: Props) {
       </div>
 
       {conflict ? (
-        <p role="status" className="rounded-md bg-danger-soft px-3 py-2 text-danger">
-          Ez az időszak ütközik egy foglalással (
-          {formatRange(conflict.checkIn, conflict.checkOut)}).
-        </p>
+        // Beküldés után a szerver üzenete már kiírja ugyanezt az űrlap tetején.
+        !shown.message && (
+          <p
+            role="status"
+            className="rounded-md bg-danger-soft px-3 py-2 text-danger"
+          >
+            Ez az időszak ütközik egy foglalással (
+            {formatRange(conflict.checkIn, conflict.checkOut)}).
+          </p>
+        )
       ) : nights > 0 ? (
         <div role="status" className="rounded-md bg-fir-soft px-3 py-2.5">
           <div className="flex justify-between text-stone">

@@ -51,7 +51,7 @@ async function BookingList({
       <div className="mt-8">
         <p className="text-stone">Még nincs foglalásod.</p>
         <Link href="/#apartmanok" className="btn mt-4">
-          Apartmanok böngészése
+          Apartmanok és árak
         </Link>
       </div>
     );
